@@ -187,6 +187,15 @@
   .marquee {
     animation: marquee 40s linear infinite;
   }
+  .marquee-pause:hover .marquee,
+  .marquee-pause:focus-within .marquee {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+    }
+  }
   @keyframes marquee {
     from {
       transform: translateX(0);

@@ -1,0 +1,19 @@
+name: BL Agrawal
+start :5
+data:I recently took session for back pain, I feel relief and Dr. Kamlesh treatment was very good. Staff & treatment was really appreciable.
+name: Ritu Mishra
+start :5
+data:I Excellent experience the clinic is very nice and well maintained the doctor listened patiently, explained ever Clearly and provided effective treatment The staff is polite supportive and appointments are well managed. I felt much better after the session highly recommended for anyone looking for professional and quality care.🌸 …
+name: Sandhya Sharma
+start :5
+data:I recently completed one month of therapy at Arise Therapy for my back pain, and I had a really good experience. The staff was very friendly, supportive, and understanding throughout the sessions. Especially Dr. Kamlesh was amazing. He has a very calm and friendly nature and knows how to make patients feel comfortable and relaxed. He listened to my concerns patiently and guided me properly throughout the therapy. Overall, I’m really happy with the care and treatment I received at Arise Therapy and would definitely recommend it to others.
+name: D.R Jangid
+start :5
+data: Highly recommended! The physiotherapists here are incredibly knowledgeable and helped me recover from my chronic back pain much faster than I expected."
+name: Shooter Aayush
+start :5
+data: I had a great experience at arise physiotherapy clinic for my back pain by dr Kamlesh
+Such a nice physio
+name: Manjeet Singh
+start :5
+data: Bhdiyaa lga therapy leke mera knee pain mai ekdm improvement h oor ab ache se saare work kr skta hu
