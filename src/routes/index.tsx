@@ -6,6 +6,7 @@ import Doctor from "@/components/site/Doctor";
 import RoboticSpinal from "@/components/site/RoboticSpinal";
 import Services from "@/components/site/Services";
 import Team from "@/components/site/Team";
+import Reviews from "@/components/site/Reviews";
 import Appointment from "@/components/site/Appointment";
 import Footer from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -24,6 +25,7 @@ function Index() {
       <RoboticSpinal />
       <Services />
       <Team />
+      <Reviews />
       <Appointment />
       <Footer />
       <Toaster theme="dark" position="top-center" />
