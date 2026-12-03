@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Award, GraduationCap, Stethoscope } from "lucide-react";
-import kamleshPhoto from "@/assets/dr-kamlesh-optimized.jpg";
+import kamleshPhoto from "@/assets/kamlesh2.jpg";
 import srPhoto from "@/assets/dr-sr-optimized.jpg";
 
 const doctors = [
@@ -12,6 +12,7 @@ const doctors = [
     summary:
       "Dr. Kamlesh focuses on neuro rehabilitation, stroke recovery, spine pain, and paralysis care through precise assessment and structured physiotherapy plans.",
     image: kamleshPhoto,
+    imagePosition: "30% 20%",
     initials: "KK",
     highlights: [
       { icon: GraduationCap, t: "Neuro Physiotherapy", d: "BPT, MPT (Neuro), CMT" },
@@ -99,6 +100,7 @@ export default function Doctor() {
                       src={doc.image}
                       alt={`Dr. ${doc.firstName} ${doc.lastName}, ${doc.role.toLowerCase()}`}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      style={{ objectPosition: "imagePosition" in doc ? doc.imagePosition : undefined }}
                       loading="lazy"
                       decoding="async"
                     />
