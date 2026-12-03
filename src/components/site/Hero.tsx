@@ -77,9 +77,9 @@ export default function Hero() {
             className="mt-10 grid max-w-md grid-cols-3 gap-4 sm:mt-12 sm:gap-6"
           >
             {[
-              { n: "2K+", l: "Sessions delivered" },
+              { n: "5K+", l: "Sessions delivered" },
               { n: "98%", l: "Patient satisfaction" },
-              { n: "2yr", l: "Clinical experience" },
+              { n: "4yr", l: "Clinical experience" },
             ].map((s) => (
               <div key={s.l}>
                 <div className="font-display text-2xl text-gradient-mint sm:text-3xl">{s.n}</div>
