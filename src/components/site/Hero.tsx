@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Phone, ArrowRight } from "lucide-react";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
-import body from "@/assets/hero-body-optimized.png";
+const body = `${import.meta.env.BASE_URL}hero-body.webp`;
 
 const painPoints = [
   { top: "19%", left: "50%", side: "right", label: "Cervical", desc: "Neck & posture" },
@@ -25,9 +25,7 @@ export default function Hero() {
         {/* LEFT */}
         <div className="lg:col-span-6 relative z-10 lg:pt-16">
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.1 }}
+            initial={false}
             className="text-[clamp(3.4rem,15vw,5rem)] leading-[0.92] font-display sm:text-6xl lg:text-7xl xl:text-8xl"
           >
             Move again.
@@ -36,9 +34,7 @@ export default function Hero() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            initial={false}
             className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-7 sm:text-lg"
           >
             Evidence-based physiotherapy by specialists who treat the cause, not the symptom.
@@ -46,9 +42,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            initial={false}
             className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9"
           >
             <a
@@ -71,9 +65,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
+            initial={false}
             className="mt-10 grid max-w-md grid-cols-3 gap-4 sm:mt-12 sm:gap-6"
           >
             {[
@@ -100,14 +92,12 @@ export default function Hero() {
             </div>
 
             <motion.img
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
+              initial={false}
               src={body}
               alt="Anatomical figure showing common pain points treated by Arise Physiotherapy"
               className="relative z-10 h-full w-full object-contain float-slow drop-shadow-[0_0_60px_oklch(0.82_0.16_175/0.3)]"
-              width={720}
-              height={1280}
+              width={405}
+              height={720}
               decoding="async"
               fetchPriority="high"
             />

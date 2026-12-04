@@ -1,4 +1,5 @@
-import { Quote, Star } from "lucide-react";
+import { useCallback, useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 
 const reviews = [
   {
@@ -39,6 +40,38 @@ function initials(name: string) {
 }
 
 export default function Reviews() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+
+  // Auto-scroll, looping seamlessly over the duplicated list.
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      if (!pausedRef.current) el.scrollLeft += dt * 0.05;
+      const half = el.scrollWidth / 2;
+      if (el.scrollLeft >= half) el.scrollLeft -= half;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const scrollByCard = useCallback((dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const half = el.scrollWidth / 2;
+    const card = (el.querySelector("[data-review-card]") as HTMLElement | null)?.offsetWidth ?? 400;
+    // Keep position within the first copy so both directions can loop.
+    if (dir === -1 && el.scrollLeft < card + 20) el.scrollLeft += half;
+    el.scrollBy({ left: dir * (card + 20), behavior: "smooth" });
+  }, []);
+
   return (
     <section id="reviews" className="relative overflow-hidden py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -53,12 +86,37 @@ export default function Reviews() {
       </div>
 
       <div
-        className="marquee-pause relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="relative"
+        onMouseEnter={() => (pausedRef.current = true)}
+        onMouseLeave={() => (pausedRef.current = false)}
+        onFocus={() => (pausedRef.current = true)}
+        onBlur={() => (pausedRef.current = false)}
       >
-        <div className="marquee flex w-max gap-5 py-2" style={{ animationDuration: "60s" }}>
+        <button
+          type="button"
+          aria-label="Previous review"
+          onClick={() => scrollByCard(-1)}
+          className="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-mint/40 bg-surface-elevated/90 text-mint shadow-lg backdrop-blur transition hover:bg-mint hover:text-background sm:left-6"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next review"
+          onClick={() => scrollByCard(1)}
+          className="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-mint/40 bg-surface-elevated/90 text-mint shadow-lg backdrop-blur transition hover:bg-mint hover:text-background sm:right-6"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+        <div
+          ref={trackRef}
+          className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        >
+        <div className="flex w-max gap-5 py-2">
           {[...reviews, ...reviews].map((r, i) => (
             <div
               key={`${r.name}-${i}`}
+              data-review-card
               aria-hidden={i >= reviews.length}
               className="group relative flex min-h-[340px] w-[330px] shrink-0 flex-col overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface-elevated to-surface p-7 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-1 hover:border-mint/50 sm:min-h-[360px] sm:w-[440px] sm:p-8"
             >
@@ -103,6 +161,7 @@ export default function Reviews() {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>
