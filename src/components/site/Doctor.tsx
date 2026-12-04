@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Award, GraduationCap, Stethoscope } from "lucide-react";
-import kamleshPhoto from "@/assets/kamlesh2.jpg";
+import kamleshPhoto from "@/assets/kamlesh2.webp";
 import srPhoto from "@/assets/dr-sr-optimized.jpg";
 
 const doctors = [

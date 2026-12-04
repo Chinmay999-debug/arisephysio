@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import clinic from "@/assets/clinic2.jpg";
+import clinic from "@/assets/clinic2.webp";
 
 export default function About() {
   return (
@@ -18,6 +18,9 @@ export default function About() {
               alt="Arise Physiotherapy clinic interior"
               className="h-[360px] w-full object-cover object-[50%_20%] sm:h-[460px] lg:h-[560px]"
               loading="lazy"
+              decoding="async"
+              width={900}
+              height={991}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
           </div>
